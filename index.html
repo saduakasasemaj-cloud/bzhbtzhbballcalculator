@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>БЖБ-ТЖБ Калькуляторы</title>
+
+<style>
+    body{
+        font-family: Arial, sans-serif;
+        max-width: 500px;
+        margin: 50px auto;
+        padding: 20px;
+        text-align: center;
+    }
+
+    input, button{
+        padding: 10px;
+        margin: 10px;
+        width: 200px;
+        font-size: 16px;
+    }
+
+    button{
+        cursor: pointer;
+    }
+
+    #result{
+        margin-top: 20px;
+        font-size: 22px;
+        font-weight: bold;
+    }
+</style>
+</head>
+<body>
+
+<h2>БЖБ-ТЖБ Баға Калькуляторы</h2>
+
+<input type="number" id="maxBall" placeholder="Максималды балл">
+<br>
+
+<input type="number" id="studentBall" placeholder="Жиналған балл">
+<br>
+
+<button onclick="calculate()">Есептеу</button>
+
+<div id="result"></div>
+
+<script>
+function calculate() {
+
+    const max = Number(document.getElementById("maxBall").value);
+    const score = Number(document.getElementById("studentBall").value);
+
+    if (!max || score < 0 || score > max) {
+        document.getElementById("result").innerHTML =
+            "Дұрыс мән енгізіңіз!";
+        return;
+    }
+
+    const percent = (score / max) * 100;
+
+    let grade;
+
+    if (percent >= 85) {
+        grade = 5;
+    } else if (percent >= 65) {
+        grade = 4;
+    } else if (percent >= 40) {
+        grade = 3;
+    } else {
+        grade = 2;
+    }
+
+    document.getElementById("result").innerHTML =
+        `Пайыз: ${percent.toFixed(1)}%<br>Баға: ${grade}`;
+}
+</script>
+
+</body>
+</html>
